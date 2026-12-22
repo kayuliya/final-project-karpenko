@@ -1,5 +1,48 @@
 [project]
-name = "final-project"
+name = "final_project"
 version = "0.1.0"
+description = "ValutaTrade Hub: консольная платформа учёта и симуляции торговли валютами"
+readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "prettytable>=3.10",
+    "requests>=2.31",
+]
+
+[project.scripts]
+project = "valutatrade_hub.cli.interface:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["valutatrade_hub"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.valutatrade]
+RATES_TTL_SECONDS = 300
+DEFAULT_BASE_CURRENCY = "USD"
+SETTLE_IN_USD = false
+USERS_PATH = "data/users.json"
+PORTFOLIOS_PATH = "data/portfolios.json"
+RATES_PATH = "data/rates.json"
+HISTORY_PATH = "data/exchange_rates.json"
+LOGS_DIR = "logs"
+ACTIONS_LOG_FILE = "actions.log"
+PARSER_LOG_FILE = "parser.log"
+LOG_LEVEL = "INFO"
+LOG_MAX_BYTES = 1000000
+LOG_BACKUP_COUNT = 3
+PARSER_INTERVAL_SECONDS = 300
