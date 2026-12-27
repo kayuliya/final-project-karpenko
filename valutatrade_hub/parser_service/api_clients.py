@@ -137,7 +137,7 @@ class ExchangeRateApiClient(BaseApiClient):
             reason = payload.get("error-type", "неизвестная ошибка")
             raise ApiRequestError(f"{self.source_name}: {reason}")
 
-        raw_rates = payload.get("rates") or {}
+        raw_rates = payload.get("conversion_rates") or payload.get("rates") or {}
         rates: dict[str, float] = {}
         for code in config.FIAT_CURRENCIES:
             value = raw_rates.get(code)
